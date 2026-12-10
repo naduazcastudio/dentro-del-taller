@@ -1,4 +1,4 @@
-# paginas/catalogo/
+# pages/catalogo/
 
 Portada y listado de productos. Ruta: `/` (o `/catalogo`). Frame **01**. Entrega **3**.
 

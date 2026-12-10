@@ -9,12 +9,12 @@ Código de la aplicación Angular "Dentro del taller".
 | `core/` | Lógica y datos: modelos, servicios, guards e interceptores 
 | `ui/` | Piezas visuales genéricas (botones, campos, iconos…) 
 | `layout/` | El marco de la app: cabecera y menú lateral | `ui/`, `core/` |
-| `paginas/` | Una subcarpeta por zona de la app, con sus rutas y componentes propios | `layout/`, `ui/`, `core/` |
+| `pages/` | Una subcarpeta por zona de la app, con sus rutas y componentes propios | `layout/`, `ui/`, `core/` |
 
 ## Regla de dependencias
 
 ```
-paginas  →  layout  →  ui
+pages    →  layout  →  ui
     ↘          ↘
           core
 ```

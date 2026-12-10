@@ -1,0 +1,22 @@
+@use '../../../../styles/variables' as *;
+
+.datos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 0;
+}
+
+dt {
+  margin-bottom: 4px;
+  color: $color-texto;
+  font-size: 0.90rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+dd {
+  margin: 0;
+  color: $color-texto;
+  font-weight: 600;
+}

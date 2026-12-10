@@ -1,4 +1,4 @@
-# paginas/compra/
+# pages/compra/
 
 Carrito y cierre del pedido. Entrega **3 (si da tiempo)**. Requiere sesión (`authGuard`).
 

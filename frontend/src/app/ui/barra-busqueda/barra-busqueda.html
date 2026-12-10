@@ -1,0 +1,26 @@
+<div class="barra" role="search">
+  <label class="buscador">
+    <app-icono class="lupa" nombre="buscar" />
+    <span class="visualmente-oculto">{{ etiqueta() }}</span>
+    <input
+      type="search"
+      autocomplete="off"
+      enterkeyhint="search"
+      [placeholder]="placeholder()"
+      [value]="texto()"
+      (input)="escribir($event)"
+    />
+  </label>
+
+  @if (conFiltros()) {
+    <app-boton-icono
+      class="filtros"
+      icono="filtros"
+      variante="contorno"
+      [etiqueta]="filtrosAbiertos() ? 'Ocultar filtros' : 'Mostrar filtros'"
+      [expandido]="filtrosAbiertos()"
+      [controla]="panelFiltros()"
+      (click)="alternarFiltros()"
+    />
+  }
+</div>

@@ -1,9 +1,9 @@
-# paginas/
+# pages/
 
 **Una subcarpeta por zona de la app.** Cada una tiene sus páginas (componentes asociados a una ruta) y los componentes que solo se usan en esa zona.
 
 ```
-paginas/
+pages/
   catalogo/   → portada y listado de productos
   ficha/      → detalle de un producto
   compra/     → carrito y resumen del pedido
@@ -17,7 +17,7 @@ paginas/
 - **Componentes de la zona**: no tienen estado. Reciben datos por `input` y avisan por `output`.
 
 ## Reglas
-- Una página no importa nada de otra carpeta de `paginas/`.
+- Una página no importa nada de otra carpeta de `pages/`.
 - Si un componente empieza a usarse en dos zonas, se mueve a `ui/`.
 - Las zonas grandes (`cuenta`, `admin`) se cargan con *lazy loading*.
 

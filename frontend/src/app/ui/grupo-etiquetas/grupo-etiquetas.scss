@@ -1,0 +1,12 @@
+:host {
+  display: block;
+}
+
+// Las etiquetas pasan a la línea siguiente cuando no caben,
+// así todas quedan a la vista sin desplazamiento lateral.
+.grupo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 4px 2px;
+}

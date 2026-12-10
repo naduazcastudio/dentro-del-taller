@@ -1,4 +1,4 @@
-# paginas/acceso/
+# pages/acceso/
 
 Entrar, crear cuenta y recuperar la contraseña. Entrega **3**.
 

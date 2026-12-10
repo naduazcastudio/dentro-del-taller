@@ -1,0 +1,13 @@
+<button
+  type="button"
+  class="boton-icono"
+  [class.contorno]="variante() === 'contorno'"
+  [class.exito]="tono() === 'exito'"
+  [class.error]="tono() === 'error'"
+  [attr.aria-label]="etiqueta()"
+  [attr.aria-pressed]="pulsado() ?? null"
+  [attr.aria-expanded]="expandido() ?? null"
+  [attr.aria-controls]="controla() ?? null"
+>
+  <app-icono [nombre]="icono()" />
+</button>

@@ -1,0 +1,74 @@
+@use '../../../styles/variables' as *;
+
+:host {
+  display: block;
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+// Campo con forma de píldora; la lupa va dentro, a la izquierda.
+.buscador {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 52px;
+  padding: 0 20px;
+  border: 1.5px solid rgba($lila, 0.45);
+  border-radius: 999px;
+  background-color: $color-superficie;
+  cursor: text;
+
+  // El foco se dibuja en toda la píldora, no solo en el texto.
+  &:focus-within {
+    border-color: $color-borde;
+    outline: 3px solid $color-acento;
+    outline-offset: 2px;
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: $color-texto;
+    font: inherit;
+    font-size: 1rem;
+
+    &::placeholder {
+      color: $color-texto-secundario;
+      opacity: 1;
+    }
+
+    &:focus {
+      outline: none;
+    }
+  }
+}
+
+.lupa {
+  color: $color-texto-secundario;
+  font-size: 20px;
+}
+
+// Botón de filtros: círculo del mismo alto que el buscador, borde lila e icono amarillo.
+// boton-icono tiene sus propios estilos encapsulados: se ajustan solo aquí, dentro de la barra.
+.filtros ::ng-deep .boton-icono {
+  width: 52px;
+  height: 52px;
+  font-size: 24px;
+  border-color: rgba($lila, 0.45);
+  background-color: $color-superficie;
+  color: $color-acento;
+}
+
+// Con los filtros abiertos, el botón se marca (además de aria-expanded).
+.filtros ::ng-deep .boton-icono[aria-expanded='true'] {
+  border-color: $color-acento;
+}

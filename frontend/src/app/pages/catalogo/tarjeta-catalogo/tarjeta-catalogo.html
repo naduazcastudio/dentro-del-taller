@@ -1,0 +1,15 @@
+<article class="tarjeta">
+  <div class="imagen">
+    @if (imagen(); as imagen) {
+      <img [src]="imagen.ruta" [alt]="imagen.textoAlternativo" loading="lazy" />
+    }
+  </div>
+
+  <div class="contenido">
+    <p class="tipo">{{ tipo() }}</p>
+    <h2 class="titulo">
+      <a [routerLink]="['/ficha', producto().slug]">{{ producto().titulo }}</a>
+    </h2>
+    <p class="resumen">{{ producto().resumen }}</p>
+  </div>
+</article>

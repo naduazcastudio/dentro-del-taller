@@ -1,0 +1,47 @@
+<section class="admin">
+  <h1>Panel de administración</h1>
+
+  @switch (estado()) {
+    @case ('cargando') {
+      <p>Cargando…</p>
+    }
+    @case ('error') {
+      <p class="error-general" role="alert">No se han podido cargar los productos. Recarga la página.</p>
+    }
+    @case ('listo') {
+      <section aria-labelledby="titulo-avisos">
+        <h2 id="titulo-avisos">Avisos</h2>
+        @if (avisos().length) {
+          <ul class="avisos">
+            @for (aviso of avisos(); track $index) {
+              <li>
+                <a [routerLink]="['/admin/productos', aviso.tipo]">{{ aviso.texto }} </a>
+              </li>
+            }
+          </ul>
+        } @else {
+          <p>Todo en orden: no hay productos con pocas existencias ni sesiones casi completas.</p>
+        }
+      </section>
+
+      <section aria-labelledby="titulo-productos">
+        <h2 id="titulo-productos">Productos</h2>
+        <ul class="secciones">
+          @for (seccion of secciones(); track seccion.tipo) {
+            <li>
+              <a class="seccion" [routerLink]="['/admin/productos', seccion.tipo]">
+                <span class="nombre">{{ seccion.nombre }}</span>
+                <span class="detalle">
+                  {{ seccion.total }} {{ seccion.total === 1 ? 'producto' : 'productos' }}
+                  @if (seccion.ocultos) {
+                    · {{ seccion.ocultos }} {{ seccion.ocultos === 1 ? 'oculto' : 'ocultos' }}
+                  }
+                </span>
+              </a>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+  }
+</section>

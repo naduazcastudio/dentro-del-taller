@@ -1,0 +1,374 @@
+<section class="admin editar">
+  <div class="cabecera-listado">
+    <app-boton-icono icono="flecha-volver" etiqueta="Volver al listado" (click)="volver()" />
+    <h1>{{ creando() ? 'Nuevo producto' : 'Editar producto' }}</h1>
+  </div>
+
+  <!-- Región viva: anuncia que los cambios se han guardado. -->
+  <p class="mensaje" role="status">{{ mensaje() }}</p>
+
+  @switch (estado()) {
+  @case ('cargando') {
+  <p>Cargando…</p>
+  }
+  @case ('error') {
+  <p class="error-general" role="alert">No se ha podido cargar el producto. Vuelve al listado e inténtalo de nuevo.</p>
+  }
+  @case ('listo') {
+  @if (creando() || producto()) {
+  <form class="formulario" [formGroup]="formulario" (ngSubmit)="guardar()" novalidate>
+    @if (error()) {
+    <p class="error-general" role="alert">{{ error() }}</p>
+    }
+
+    <!-- ================= Imágenes ================= -->
+    @if (creando()) {
+    <p class="aviso-imagenes">
+      Podrás añadir las imágenes en cuanto guardes el producto.
+    </p>
+    } @else {
+    <section class="imagenes" aria-labelledby="imagenes-titulo">
+      <h2 id="imagenes-titulo" class="visualmente-oculto">Imágenes</h2>
+
+      @if (imagenes().length) {
+      <ul class="lista-imagenes">
+        @for (imagen of imagenes(); track imagen.id; let primera = $first) {
+        <li class="imagen" [class.principal]="primera">
+          <img [src]="imagen.ruta" [alt]="imagen.textoAlternativo" />
+          @if (primera) {
+          <span class="marca-principal">Principal</span>
+          }
+          <div class="acciones-imagen">
+            @if (!primera) {
+            <button type="button" class="accion-imagen" (click)="hacerPrincipal(imagen)">
+              Hacer principal <span class="visualmente-oculto">la imagen {{ imagen.textoAlternativo }}</span>
+            </button>
+            }
+            <button type="button" class="accion-imagen eliminar" (click)="eliminarImagen(imagen)">
+              Eliminar <span class="visualmente-oculto">imagen: {{ imagen.textoAlternativo }}</span>
+            </button>
+          </div>
+        </li>
+        }
+      </ul>
+      }
+
+      @if (vistaPrevia(); as url) {
+      <!-- Imagen elegida, pendiente de subir -->
+      <div class="imagen-nueva">
+        <img [src]="url" alt="" />
+        <div class="campo">
+          <label for="texto-alternativo">Describe la imagen</label>
+          <input id="texto-alternativo" type="text" [formControl]="textoAlternativo"
+            [attr.aria-invalid]="textoAlternativo.invalid && textoAlternativo.touched"
+            aria-describedby="texto-alternativo-ayuda" />
+          <p id="texto-alternativo-ayuda" class="campo-ayuda">
+            Es el texto que leen los lectores de pantalla. Por ejemplo: «Abeto nevado pintado en acuarela».
+          </p>
+        </div>
+        <div class="botones-imagen">
+          <button type="button" appBoton variante="secundaria" (click)="cancelarImagen()">Cancelar</button>
+          <button type="button" appBoton [disabled]="subiendoImagen()" (click)="subirImagen()">
+            {{ subiendoImagen() ? 'Subiendo…' : 'Subir imagen' }}
+          </button>
+        </div>
+      </div>
+      } @else {
+      <!-- Zona para elegir una imagen. El <input type="file"> está oculto a la vista
+           pero sigue siendo accesible: la etiqueta entera lo activa. -->
+      <label class="zona-subida">
+        <input class="visualmente-oculto" type="file" accept="image/jpeg,image/png,image/webp"
+          (change)="elegirImagen($event)" aria-describedby="zona-subida-ayuda" />
+        <span class="icono-subida" aria-hidden="true">+</span>
+        <span>{{ imagenes().length ? 'Añade otra imagen' : 'Sube la imagen principal' }}</span>
+        <span id="zona-subida-ayuda" class="campo-ayuda">JPG, PNG o WebP · máximo 2 MB</span>
+      </label>
+      }
+
+      @if (errorImagen()) {
+      <p class="campo-error" role="alert">{{ errorImagen() }}</p>
+      }
+    </section>
+
+    }
+
+    <!-- ================= Datos principales ================= -->
+    <div class="campo">
+      <label for="titulo">Nombre</label>
+      <input id="titulo" type="text" formControlName="titulo"
+        [attr.aria-invalid]="invalido('titulo')"
+        [attr.aria-describedby]="invalido('titulo') ? 'titulo-error' : null" />
+      @if (invalido('titulo')) {
+      <p id="titulo-error" class="campo-error">Escribe el nombre del producto.</p>
+      }
+    </div>
+
+    <!-- Categoría: depende del tipo, que no se puede cambiar una vez creado el producto.
+         Talleres → temática · Servicios → marca o web · Láminas → fija (Obra gráfica) -->
+    @switch (tipoActual()) {
+    @case ('servicio') {
+    <div class="campo">
+      <label for="area">Categoría</label>
+      <div class="selector">
+        <select id="area" formControlName="area">
+          <option value="marca">Diseño de marca</option>
+          <option value="web">Desarrollo web</option>
+        </select>
+      </div>
+    </div>
+    }
+    @case ('lamina') {
+    <div class="campo">
+      <span class="etiqueta-campo">Categoría</span>
+      <p class="valor-fijo">Obra gráfica</p>
+    </div>
+    }
+    @default {
+    <div class="campo">
+      <label for="tematica">Categoría</label>
+      <div class="selector">
+        <select id="tematica" formControlName="tematica"
+          [attr.aria-invalid]="invalido('tematica')"
+          [attr.aria-describedby]="invalido('tematica') ? 'tematica-ayuda tematica-error' : 'tematica-ayuda'">
+          <option value="" disabled>Elige una temática</option>
+          @for (opcion of TEMATICAS; track opcion.valor) {
+          <option [value]="opcion.valor">{{ opcion.nombre }}</option>
+          }
+        </select>
+      </div>
+      <p id="tematica-ayuda" class="campo-ayuda">Temática del taller. Sirve para filtrar el catálogo.</p>
+      @if (invalido('tematica')) {
+      <p id="tematica-error" class="campo-error">Elige la temática del taller.</p>
+      }
+    </div>
+    }
+    }
+
+    <div class="campo">
+      <label for="publicado">Estado</label>
+      <div class="selector">
+        <select id="publicado" formControlName="publicado" aria-describedby="publicado-ayuda">
+          <option [ngValue]="true">Publicado</option>
+          <option [ngValue]="false">Oculto</option>
+        </select>
+      </div>
+      <p id="publicado-ayuda" class="campo-ayuda">Los productos ocultos no aparecen en el catálogo.</p>
+    </div>
+
+    <!-- ================= Más datos ================= -->
+    <fieldset>
+      <legend>Datos de la ficha</legend>
+
+      <div class="campo">
+        <label for="resumen">Resumen</label>
+        <input id="resumen" type="text" formControlName="resumen"
+          [attr.aria-invalid]="invalido('resumen')"
+          [attr.aria-describedby]="invalido('resumen') ? 'resumen-ayuda resumen-error' : 'resumen-ayuda'" />
+        <p id="resumen-ayuda" class="campo-ayuda">Texto corto que se ve en la tarjeta del catálogo.</p>
+        @if (invalido('resumen')) {
+        <p id="resumen-error" class="campo-error">Escribe un resumen de 255 caracteres como máximo.</p>
+        }
+      </div>
+
+      <div class="campo">
+        <label for="descripcion">Descripción</label>
+        <textarea id="descripcion" rows="6" formControlName="descripcion"
+          [attr.aria-invalid]="invalido('descripcion')"
+          [attr.aria-describedby]="invalido('descripcion') ? 'descripcion-error' : null"></textarea>
+        @if (invalido('descripcion')) {
+        <p id="descripcion-error" class="campo-error">Escribe la descripción completa de la ficha.</p>
+        }
+      </div>
+
+      <div class="campo">
+        <label for="precio">
+          Precio (€)
+          @if (tipoActual() === 'servicio') { <span class="campo-ayuda">· precio «desde»</span> }
+        </label>
+        <input id="precio" type="number" min="0" step="0.01" inputmode="decimal" formControlName="precio"
+          [attr.aria-invalid]="invalido('precio')"
+          [attr.aria-describedby]="invalido('precio') ? 'precio-error' : null" />
+        @if (invalido('precio')) {
+        <p id="precio-error" class="campo-error">Escribe un precio igual o mayor que 0.</p>
+        }
+      </div>
+
+      @if (producto(); as p) {
+      <p class="campo-ayuda">Dirección de la ficha: /ficha/{{ p.slug }}</p>
+      }
+    </fieldset>
+
+    <!-- ================= Datos del tipo ================= -->
+    @switch (tipoActual()) {
+
+    @case ('taller-en-linea') {
+    <fieldset>
+      <legend>Datos del taller en línea</legend>
+
+      <div class="campo">
+        <label for="duracionHoras">Duración (horas)</label>
+        <input id="duracionHoras" type="number" min="0.5" step="0.5" formControlName="duracionHoras"
+          [attr.aria-invalid]="invalido('duracionHoras')"
+          [attr.aria-describedby]="invalido('duracionHoras') ? 'duracion-error' : null" />
+        @if (invalido('duracionHoras')) {
+        <p id="duracion-error" class="campo-error">Escribe una duración entre 0,5 y 200 horas.</p>
+        }
+      </div>
+
+      <div class="campo">
+        <label for="nivel">Nivel</label>
+        <div class="selector">
+          <select id="nivel" formControlName="nivel">
+            <option value="iniciacion">Iniciación</option>
+            <option value="intermedio">Intermedio</option>
+            <option value="avanzado">Avanzado</option>
+          </select>
+        </div>
+      </div>
+    </fieldset>
+    }
+
+    @case ('taller-presencial') {
+    <fieldset>
+      <legend>Datos del taller presencial</legend>
+
+      <div class="campo">
+        <label for="duracionHoras">Duración (horas)</label>
+        <input id="duracionHoras" type="number" min="0.5" max="24" step="0.5" formControlName="duracionHoras"
+          [attr.aria-invalid]="invalido('duracionHoras')"
+          [attr.aria-describedby]="invalido('duracionHoras') ? 'duracion-error' : null" />
+        @if (invalido('duracionHoras')) {
+        <p id="duracion-error" class="campo-error">Escribe una duración entre 0,5 y 24 horas.</p>
+        }
+      </div>
+
+      <div class="campo">
+        <label for="lugar">Lugar</label>
+        <input id="lugar" type="text" formControlName="lugar"
+          [attr.aria-invalid]="invalido('lugar')"
+          [attr.aria-describedby]="invalido('lugar') ? 'lugar-error' : null" />
+        @if (invalido('lugar')) {
+        <p id="lugar-error" class="campo-error">Escribe dónde se hace el taller.</p>
+        }
+      </div>
+
+      <div class="fila-campos">
+        <div class="campo">
+          <label for="edadMinima">Edad mínima</label>
+          <input id="edadMinima" type="number" min="0" max="99" formControlName="edadMinima"
+            [attr.aria-invalid]="invalido('edadMinima')" />
+        </div>
+        <div class="campo">
+          <label for="edadMaxima">Edad máxima</label>
+          <input id="edadMaxima" type="number" min="0" max="99" formControlName="edadMaxima"
+            [attr.aria-invalid]="invalido('edadMaxima')" />
+        </div>
+      </div>
+      <p class="campo-ayuda">Deja las edades vacías si el taller es para todas las edades.</p>
+
+      <div class="campo">
+        <label for="queAprenderas">Qué aprenderás</label>
+        <textarea id="queAprenderas" rows="4" formControlName="queAprenderas"></textarea>
+      </div>
+
+      <div class="casilla">
+        <input id="materialIncluido" type="checkbox" formControlName="materialIncluido" />
+        <label for="materialIncluido">El material está incluido</label>
+      </div>
+    </fieldset>
+
+    <fieldset formArrayName="sesiones">
+      <legend>Sesiones</legend>
+
+      @for (sesion of sesiones.controls; track sesion; let i = $index) {
+      <div class="sesion" [formGroupName]="i">
+        <div class="campo">
+          <label [for]="'fecha-' + i">Fecha y hora</label>
+          <input [id]="'fecha-' + i" type="datetime-local" formControlName="fecha"
+            [attr.aria-invalid]="invalido('sesiones.' + i + '.fecha')" />
+        </div>
+        <div class="campo">
+          <label [for]="'plazas-' + i">Plazas totales</label>
+          <input [id]="'plazas-' + i" type="number" min="1" max="500" formControlName="plazasTotales"
+            [attr.aria-invalid]="invalido('sesiones.' + i + '.plazasTotales')" />
+          @if (sesion.controls.plazasLibres.value !== null) {
+          <p class="campo-ayuda">Quedan {{ sesion.controls.plazasLibres.value }} libres</p>
+          }
+        </div>
+        <button type="button" appBoton variante="secundaria" (click)="quitarSesion(i)">
+          Quitar <span class="visualmente-oculto">sesión {{ i + 1 }}</span>
+        </button>
+      </div>
+      } @empty {
+      <p class="campo-ayuda">Este taller todavía no tiene fechas.</p>
+      }
+
+      <button type="button" appBoton variante="secundaria" (click)="anadirSesion()">Añadir sesión</button>
+    </fieldset>
+    }
+
+    @case ('lamina') {
+    <fieldset>
+      <legend>Datos de la lámina</legend>
+
+      <div class="campo">
+        <label for="tamano">Tamaño</label>
+        <input id="tamano" type="text" formControlName="tamano"
+          [attr.aria-invalid]="invalido('tamano')"
+          [attr.aria-describedby]="invalido('tamano') ? 'tamano-ayuda tamano-error' : 'tamano-ayuda'" />
+        <p id="tamano-ayuda" class="campo-ayuda">Por ejemplo, A4 o 30 × 40 cm.</p>
+        @if (invalido('tamano')) {
+        <p id="tamano-error" class="campo-error">Escribe el tamaño (20 caracteres como máximo).</p>
+        }
+      </div>
+
+      <div class="campo">
+        <label for="existencias">Unidades en stock</label>
+        <input id="existencias" type="number" min="0" step="1" formControlName="existencias"
+          [attr.aria-invalid]="invalido('existencias')"
+          [attr.aria-describedby]="invalido('existencias') ? 'existencias-error' : null" />
+        @if (invalido('existencias')) {
+        <p id="existencias-error" class="campo-error">Escribe un número entero igual o mayor que 0.</p>
+        }
+      </div>
+    </fieldset>
+    }
+
+    @case ('servicio') {
+    <fieldset>
+      <legend>Datos del servicio</legend>
+
+      <div class="campo">
+        <label for="incluye">Qué incluye</label>
+        <textarea id="incluye" rows="4" formControlName="incluye"
+          [attr.aria-invalid]="invalido('incluye')"
+          [attr.aria-describedby]="invalido('incluye') ? 'incluye-error' : null"></textarea>
+        @if (invalido('incluye')) {
+        <p id="incluye-error" class="campo-error">Explica qué incluye el servicio.</p>
+        }
+      </div>
+
+      <div class="fila-campos">
+        <div class="campo">
+          <label for="plazo">Plazo</label>
+          <input id="plazo" type="text" formControlName="plazo" placeholder="3 semanas"
+            [attr.aria-invalid]="invalido('plazo')" />
+        </div>
+        <div class="campo">
+          <label for="formato">Formato</label>
+          <input id="formato" type="text" formControlName="formato" placeholder="A medida"
+            [attr.aria-invalid]="invalido('formato')" />
+        </div>
+      </div>
+    </fieldset>
+    }
+    }
+
+    <button type="submit" appBoton completo [disabled]="guardando()">
+      {{ guardando() ? 'Guardando…' : 'Guardar producto' }}
+    </button>
+  </form>
+  }
+  }
+  }
+</section>

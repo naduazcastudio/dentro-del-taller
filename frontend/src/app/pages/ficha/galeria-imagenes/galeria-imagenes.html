@@ -1,0 +1,7 @@
+<div class="galeria">
+  @if (principal(); as imagen) {
+    <img [src]="imagen.ruta" [alt]="imagen.textoAlternativo" />
+  } @else {
+    <div class="sin-imagen" aria-hidden="true"></div>
+  }
+</div>

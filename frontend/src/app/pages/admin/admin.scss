@@ -1,0 +1,186 @@
+@use '../../../styles/variables' as *;
+
+.admin {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 24px 48px;
+
+  // Deja sitio abajo para que el botón flotante no tape la última fila.
+  &.con-boton-flotante {
+    padding-bottom: 120px;
+  }
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 2.25rem;
+}
+
+h2 {
+  margin: 32px 0 12px;
+  color: $color-texto-destacado;
+  font-size: 1.375rem;
+}
+
+.avisos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 12px 16px;
+    border-radius: 12px;
+    background-color: $color-error;
+    text-align: center;
+  }
+
+  a {
+    color: $morado;
+    font-weight: 600;
+    text-decoration: none;
+  }
+}
+
+.secciones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.seccion {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background-color: $color-superficie;
+  color: $color-texto;
+  text-decoration: none;
+
+  .nombre {
+    font-family: $fuente-titulo;
+    font-size: 1.25rem;
+  }
+
+  .detalle {
+    color: $color-acento;
+    font-size: 0.875rem;
+  }
+
+  &:hover {
+    outline: 1.5px solid $color-borde;
+  }
+
+  &:focus-visible {
+    outline: 3px solid $color-acento;
+    outline-offset: 3px;
+  }
+}
+
+// Listado de productos: tabla en pantallas anchas, fichas apiladas en el móvil.
+.cabecera-listado {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+
+  caption {
+    margin-bottom: 8px;
+    color: $color-texto-secundario;
+    text-align: left;
+  }
+
+  th,
+  td {
+    padding: 12px;
+    text-align: left;
+    vertical-align: middle;
+    a{
+      color: $color-texto;
+      text-decoration: none;
+    }
+  }
+
+  th {
+    color: $color-texto-secundario;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    .boton {
+      min-height: 40px;
+      padding: 0 16px;
+      font-size: 0.875rem;
+    }
+  }
+
+  @media (max-width: 720px) {
+    thead {
+      // Se oculta a la vista, pero la tabla sigue teniendo cabeceras para el lector de pantalla.
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    tr {
+      display: block;
+      margin-bottom: 12px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      background-color: $color-superficie;
+    }
+
+    td {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 8px 0;
+      border: 0;
+
+      // En el móvil, cada dato muestra delante el nombre de su columna.
+      &::before {
+        content: attr(data-columna);
+        color: $color-texto-secundario;
+        font-size: 0.8125rem;
+      }
+    }
+  }
+}
+
+.estado {
+  &.oculto {
+    color: $color-texto-secundario;
+  }
+}
+
+.marca-aviso {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  color: $color-texto-error;
+  font-size: 0.75rem;
+}
+
+.mensaje {
+  min-height: 1.5em;
+  color: $color-texto-exito;
+}

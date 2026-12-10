@@ -1,4 +1,4 @@
-# paginas/ficha/
+# pages/ficha/
 
 Detalle de un producto. Ruta: `/ficha/:slug`. Frames **02, 03, 04, 05, 29** y **15** (modal). Entrega **3**.
 

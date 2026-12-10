@@ -1,0 +1,23 @@
+@use '../../../../styles/variables' as *;
+
+.tipo {
+  margin: 0 0 6px;
+  color: $color-texto-secundario;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.titulo {
+  margin: 0 0 12px;
+  font-size: 2rem;
+  line-height: 1.15;
+}
+
+.precio {
+  margin: 0;
+  color: $color-texto-destacado;
+  font-family: $fuente-titulo;
+  font-size: 1.75rem;
+}

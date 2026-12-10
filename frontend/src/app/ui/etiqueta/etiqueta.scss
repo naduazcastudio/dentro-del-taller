@@ -1,0 +1,42 @@
+@use '../../../styles/variables' as *;
+
+:host {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.etiqueta {
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background-color: transparent;
+  color: $color-texto;
+  font-family: $fuente-texto;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background-color: $color-superficie;
+  }
+
+  &:focus-visible {
+    outline: 3px solid $color-acento;
+    outline-offset: 2px;
+  }
+
+  // Activa: además del color, el borde y el peso del texto cambian.
+  &.activa {
+    border-color: $color-acento;
+    background-color: $color-acento;
+    color: $color-sobre-acento;
+    font-weight: 600;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .etiqueta {
+    transition: none;
+  }
+}

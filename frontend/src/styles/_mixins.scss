@@ -1,0 +1,25 @@
+@use './variables' as *;
+@mixin circulo-destacado($tamano: 60px, $tamano-icono: $tamano * 0.6) {
+    width: $tamano;
+    height: $tamano;
+    border-radius: 50%;
+    font-size: $tamano-icono;
+    background-color: $color-acento;
+    color: $color-sobre-acento;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+ }
+ @mixin circulo-exito($tamano: 60px, $tamano-icono: $tamano * 0.6) {
+    width: $tamano;
+    height: $tamano;
+    border-radius: 50%;
+    font-size: $tamano-icono;
+    background-color: $color-exito;
+    color: $color-sobre-acento;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+ }

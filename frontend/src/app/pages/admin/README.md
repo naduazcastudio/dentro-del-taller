@@ -1,4 +1,4 @@
-# paginas/admin/
+# pages/admin/
 
 Panel de la administradora. Requiere el rol de administradora (`adminGuard`). Se carga con *lazy loading*.
 
@@ -10,7 +10,7 @@ Panel de la administradora. Requiere el rol de administradora (`adminGuard`). Se
 | `/admin/productos/:tipo` | `admin-listado-page` | 21, 22, 23 | 3 |
 | `/admin/productos/nuevo` | `admin-producto-form-page` | 24 | 3 |
 | `/admin/videos` | `admin-videos-page` | 25, 26 (hoja inferior) | 4 |
-| `/admin/encargos` | `admin-encargos-page` | 27 | ⚠️ a decidir |
+| `/admin/encargos` | `admin-encargos-page` | 27 
 
 > ⚠️ `/admin/productos/nuevo` y `/admin/productos/:tipo` chocan entre sí: hay que revisar el orden de las rutas o cambiar una de las URL.
 

@@ -15,6 +15,6 @@ Las páginas se cargan en medio, dentro del `<router-outlet>`.
 - Lee los datos directamente de los servicios de `core/`, sin recibirlos por `input`:
   - el contador del carrito, de `CarritoService`;
   - si hay sesión y qué rol tiene el usuario, de `AuthService`.
-- No importa nada de `paginas/`.
+- No importa nada de `pages/`.
 
 **Memoria:** 2.1.5 (arquitectura de la información: navegación global).

@@ -1,0 +1,72 @@
+// Estilos comunes de los formularios (acceso, registro y, más adelante, panel de administración).
+@use './variables' as *;
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  label {
+    font-weight: 600;
+  }
+
+  input {
+    box-sizing: border-box;
+    min-height: 48px;
+    padding: 0 14px;
+    border: 1.5px solid $color-borde;
+    border-radius: 12px;
+    background-color: $color-superficie;
+    color: $color-texto;
+    font: inherit;
+
+    &:focus-visible {
+      outline: 3px solid $color-acento;
+      outline-offset: 2px;
+    }
+
+    // Campo con error: cambia el borde y, además, aparece el mensaje en texto.
+    &[aria-invalid='true'] {
+      border-color: $color-error;
+    }
+  }
+}
+
+.campo-ayuda {
+  margin: 0;
+  color: $color-texto-secundario;
+  font-size: 0.875rem;
+}
+
+.campo-error {
+  margin: 0;
+  color: $color-texto-error;
+  font-size: 0.875rem;
+}
+
+.casilla {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  input {
+    width: 20px;
+    height: 20px;
+    margin: 2px 0 0;
+    accent-color: $color-acento;
+  }
+}
+
+.error-general {
+  margin: 0;
+  padding: 12px 16px;
+  border: 1.5px solid $color-error;
+  border-radius: 12px;
+  color: $color-texto;
+}

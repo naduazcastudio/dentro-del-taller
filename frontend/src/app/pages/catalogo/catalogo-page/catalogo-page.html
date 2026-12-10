@@ -1,0 +1,74 @@
+<section class="catalogo">
+  <h1>Catálogo</h1>
+
+  <app-barra-busqueda
+    class="barra-busqueda"
+    etiqueta="Buscar en el catálogo"
+    placeholder="Busca un taller, lámina o servicio"
+    panelFiltros="filtros-catalogo"
+    [(texto)]="busqueda"
+    [(filtrosAbiertos)]="filtrosAbiertos"
+  />
+
+  <!-- Panel que abre el botón de filtros: de momento, la temática de los talleres. -->
+  @if (filtrosAbiertos()) {
+    <div class="filtro-tematica" id="filtros-catalogo">
+      <p class="titulo-filtro" aria-hidden="true">Temática</p>
+      <app-grupo-etiquetas
+        nombre="Filtrar los talleres por temática"
+        [opciones]="opcionesTematica"
+        [seleccionada]="tematica()"
+        (seleccionadaChange)="cambiarTematica($event)"
+      />
+    </div>
+  }
+
+  <app-grupo-etiquetas
+    nombre="Filtrar el catálogo"
+    [opciones]="opciones"
+    [seleccionada]="filtro()"
+    (seleccionadaChange)="cambiarFiltro($event)"
+  />
+
+
+  <!-- Anuncia a los lectores de pantalla cuántos productos quedan al filtrar -->
+  <p class="recuento" aria-live="polite">
+    @if (estado() === 'listo') {
+      {{ visibles().length }} {{ visibles().length === 1 ? 'producto' : 'productos' }}
+    }
+  </p>
+
+  @switch (estado()) {
+    @case ('cargando') {
+      <p class="aviso">Cargando el catálogo…</p>
+    }
+    @case ('error') {
+      <div class="aviso" role="alert">
+        <p>No se ha podido cargar el catálogo. Comprueba tu conexión e inténtalo de nuevo.</p>
+        <button type="button" appBoton variante="secundaria" (click)="cargar()">Reintentar</button>
+      </div>
+    }
+    @case ('listo') {
+      @if (visibles().length) {
+        <ul class="rejilla">
+          @for (producto of visibles(); track producto.id) {
+            <li><app-tarjeta-catalogo [producto]="producto" /></li>
+          }
+        </ul>
+      } @else if (busqueda().trim() || tematica() !== 'todas') {
+        <div class="aviso">
+          <p>
+            @if (busqueda().trim()) {
+              No hay resultados para «{{ busqueda().trim() }}». Prueba con otra palabra o cambia los filtros.
+            } @else {
+              Todavía no hay talleres de esta temática.
+            }
+          </p>
+          <button type="button" appBoton variante="secundaria" (click)="borrarBusqueda()">Quitar búsqueda y filtros</button>
+        </div>
+      } @else {
+        <p class="aviso">Todavía no hay productos en esta categoría.</p>
+      }
+    }
+  }
+</section>

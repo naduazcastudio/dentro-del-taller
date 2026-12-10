@@ -1,0 +1,39 @@
+<nav id="menu-principal" class="menu" [class.abierto]="abierto()" aria-label="Menú principal">
+  <ul>
+    <li>
+      <a routerLink="/catalogo" routerLinkActive="activo" ariaCurrentWhenActive="page" (click)="cerrar.emit()">
+        Catálogo
+      </a>
+    </li>
+
+    @if (auth.haySesion()) {
+      @if (auth.esAdmin()) {
+        <li>
+          <a routerLink="/admin" routerLinkActive="activo" ariaCurrentWhenActive="page" (click)="cerrar.emit()">
+            Panel de administración
+          </a>
+        </li>
+      } @else {
+        <li>
+          <a routerLink="/mi-cuenta" routerLinkActive="activo" ariaCurrentWhenActive="page" (click)="cerrar.emit()">
+            Mi cuenta
+          </a>
+        </li>
+      }
+      <li>
+        <button type="button" class="salir" (click)="salir()">Cerrar sesión</button>
+      </li>
+    } @else {
+      <li>
+        <a routerLink="/entrar" routerLinkActive="activo" ariaCurrentWhenActive="page" (click)="cerrar.emit()">
+          Iniciar sesión
+        </a>
+      </li>
+      <li>
+        <a routerLink="/registro" routerLinkActive="activo" ariaCurrentWhenActive="page" (click)="cerrar.emit()">
+          Crear cuenta
+        </a>
+      </li>
+    }
+  </ul>
+</nav>

@@ -1,0 +1,63 @@
+// Estilos de la directiva appBoton (src/app/ui/boton/boton.ts).
+// Son globales porque la directiva no tiene plantilla ni estilos propios.
+@use './variables' as *;
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  min-height: 52px;
+  padding: 0 32px;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  background-color: $color-acento;
+  color: $color-sobre-acento;
+  font-family: $fuente-texto;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    filter 0.15s ease,
+    background-color 0.15s ease,
+    transform 0.15s ease;
+
+  &:focus-visible {
+    outline: 3px solid $color-acento;
+    outline-offset: 3px;
+  }
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    filter: none;
+    transform: none;
+  }
+}
+
+// Secundaria: sin fondo, borde lila y texto claro.
+.boton--secundaria {
+  min-height: 48px;
+  background-color: transparent;
+  border-color: $color-borde;
+  color: $color-texto;
+}
+
+.boton--completo {
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boton {
+    transition: none;
+
+    &:active {
+      transform: none;
+    }
+  }
+}

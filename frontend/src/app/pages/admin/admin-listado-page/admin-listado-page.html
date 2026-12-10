@@ -1,0 +1,92 @@
+<section class="admin con-boton-flotante">
+  <div class="cabecera-listado">
+    <app-boton-icono icono="flecha-volver" etiqueta="Volver al panel" (click)="volver()" />
+    <h1>{{ titulo() }}</h1>
+  </div>
+
+  <!-- Región viva: anuncia el resultado de publicar, ocultar o eliminar. -->
+  <p class="mensaje" role="status">{{ mensaje() }}</p>
+
+  @switch (estado()) {
+  @case ('cargando') {
+  <p>Cargando…</p>
+  }
+  @case ('error') {
+  <p class="error-general" role="alert">No se han podido cargar los productos. Recarga la página.</p>
+  }
+  @case ('listo') {
+  @if (productos().length) {
+  <table class="tabla">
+    <caption>{{ productos().length }} {{ productos().length === 1 ? 'producto' : 'productos' }}</caption>
+    <thead>
+      <tr>
+        <th scope="col">Producto</th>
+        <th scope="col">Precio</th>
+        <th scope="col">Estado</th>
+        <th scope="col">Stock y plazas</th>
+        <th scope="col">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (producto of productos(); track producto.id) {
+      <tr>
+        <td data-columna="Producto">
+          <a [routerLink]="['/ficha', producto.slug]">{{ producto.titulo }}</a>
+        </td>
+        <td data-columna="Precio">
+          @if (producto.tipo === 'servicio') {
+          Desde
+          }
+          {{ producto.precio | currency: 'EUR' }}
+        </td>
+        <td data-columna="Estado">
+          <span class="estado" [class.oculto]="!producto.publicado">
+            {{ producto.publicado ? 'Publicado' : 'Oculto' }}
+          </span>
+        </td>
+        <td data-columna="Stock y plazas">
+          @if (producto.tipo === 'lamina') {
+          {{ producto.existencias }} unidades
+          @if (producto.existencias <= STOCK_BAJO) { <span class="marca-aviso">{{ producto.existencias === 0 ? 'Agotada'
+            : 'Stock bajo' }}</span>
+            }
+            } @else if (proximaSesion(producto); as sesion) {
+            {{ sesion.fecha | date: 'd MMM' }} · {{ sesion.plazasLibres }}/{{ sesion.plazasTotales }}
+            @if (sesion.pocas) {
+            <span class="marca-aviso">{{ sesion.plazasLibres === 0 ? 'Completa' : 'Pocas plazas' }}</span>
+            }
+            } @else if (producto.tipo === 'taller-presencial') {
+            Sin fechas próximas
+            } @else {
+            —
+            }
+        </td>
+        <td data-columna="Acciones">
+          <div class="acciones">
+            <a appBoton variante="secundaria" [routerLink]="['/admin/productos', tipo(), producto.id, 'editar']">
+              Editar
+              <span class="visualmente-oculto">{{ producto.titulo }}</span>
+            </a>
+            <button type="button" appBoton variante="secundaria" (click)="cambiarPublicado(producto)">
+              {{ producto.publicado ? 'Ocultar' : 'Publicar' }}
+              <span class="visualmente-oculto">{{ producto.titulo }}</span>
+            </button>
+            <button type="button" appBoton variante="secundaria" (click)="eliminar(producto)">
+              Eliminar
+              <span class="visualmente-oculto">{{ producto.titulo }}</span>
+            </button>
+          </div>
+        </td>
+      </tr>
+      }
+    </tbody>
+  </table>
+  } @else {
+  <p>Todavía no hay productos de este tipo.</p>
+  }
+  }
+  }
+
+  <!-- «+» fijo abajo a la derecha: añade un producto del tipo de esta página. -->
+  <app-boton-flotante [etiqueta]="etiquetaAnadir()" (click)="anadir()" />
+</section>

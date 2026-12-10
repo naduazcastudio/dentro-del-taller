@@ -37,6 +37,6 @@ core/
 
 ## Reglas
 - Los componentes **nunca** llaman a la API directamente: siempre pasan por un servicio.
-- `core/` no importa nada de `ui/`, `layout/` ni `paginas/`.
+- `core/` no importa nada de `ui/`, `layout/` ni `pages/`.
 
 **Memoria:** 2.2.1 (arquitectura), 2.2.2 (modelo de datos), 2.3.2 (autenticación y roles).

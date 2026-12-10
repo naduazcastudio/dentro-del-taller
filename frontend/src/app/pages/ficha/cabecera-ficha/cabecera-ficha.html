@@ -1,0 +1,10 @@
+<header class="cabecera">
+  <p class="tipo">{{ tipo() }}</p>
+  <h1 class="titulo">{{ titulo() }}</h1>
+  <p class="precio">
+    @if (desde()) {
+      Desde
+    }
+    {{ precio() | currency: 'EUR' }}
+  </p>
+</header>

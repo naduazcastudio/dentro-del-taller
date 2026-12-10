@@ -1,0 +1,296 @@
+@use '../../../../styles/variables' as *;
+
+// El formulario es más estrecho que el listado para que se lea mejor.
+.editar {
+  max-width: 640px;
+}
+
+fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 0;
+  padding: 20px 0px;
+  border: 0;
+}
+
+legend {
+  float: left; // así la leyenda queda dentro de la caja, no sobre el borde
+  width: 100%;
+  padding: 0;
+  font-family: $fuente-titulo;
+  font-size: 1.25rem;
+}
+
+// _formularios.scss solo da estilo a <input>: se añaden <textarea> y <select>.
+.campo {
+  textarea,
+  select {
+    box-sizing: border-box;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1.5px solid $color-borde;
+    border-radius: 12px;
+    background-color: $color-superficie;
+    color: $color-texto;
+    font: inherit;
+
+    &:focus-visible {
+      outline: 3px solid $color-acento;
+      outline-offset: 2px;
+    }
+
+    &[aria-invalid='true'] {
+      border-color: $color-error;
+    }
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  select option {
+    background-color: $color-fondo;
+  }
+}
+
+// Dos campos cortos en la misma fila (y uno debajo del otro en el móvil).
+.fila-campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.sesion {
+  display: grid;
+  grid-template-columns: 1fr 140px auto;
+  align-items: end;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba($lila, 0.25);
+
+  @media (max-width: 560px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ---------- Desplegables (Categoría, Estado, Nivel) ----------
+// El <select> nativo se queda (teclado y lector de pantalla funcionan solos);
+// solo se cambia su aspecto: a la derecha, una caja lila con la flecha amarilla.
+.selector {
+  position: relative;
+  display: flex;
+
+  select {
+    flex: 1;
+    appearance: none;
+    padding-right: 64px;
+    cursor: pointer;
+  }
+
+  // Caja de la derecha
+  &::before {
+    content: '';
+    position: absolute;
+    top: 1.5px;
+    right: 1.5px;
+    bottom: 1.5px;
+    width: 46px;
+    border-radius: 0 10.5px 10.5px 0;
+    background-color: rgba($lila, 0.2);
+    pointer-events: none;
+  }
+
+  // Flecha (una «v» hecha con dos bordes)
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid $color-acento;
+    border-bottom: 2px solid $color-acento;
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+  }
+}
+
+// Opciones que no se pueden elegir (categorías de otro tipo).
+select option:disabled {
+  color: rgba($blanco, 0.4);
+}
+
+// ---------- Imágenes ----------
+.imagenes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+// Zona punteada para subir (frame del wireframe)
+.zona-subida {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 140px;
+  padding: 24px;
+  border: 2px dashed $color-borde;
+  border-radius: 16px;
+  background-color: $color-superficie;
+  color: $color-texto;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.15s;
+
+  &:hover {
+    background-color: rgba($lila, 0.14);
+  }
+
+  // El input está oculto: el foco se muestra en toda la zona.
+  &:focus-within {
+    outline: 3px solid $color-acento;
+    outline-offset: 3px;
+  }
+
+  .campo-ayuda {
+    font-size: 0.8125rem;
+  }
+}
+
+.icono-subida {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: $color-acento;
+  color: $color-sobre-acento;
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.lista-imagenes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.imagen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  img {
+    width: 100%;
+    aspect-ratio: 1;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    object-fit: cover;
+  }
+
+  &.principal img {
+    border-color: $color-acento;
+  }
+}
+
+.marca-principal {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background-color: $color-acento;
+  color: $color-sobre-acento;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.acciones-imagen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+// Botones de texto pequeños bajo cada imagen
+.accion-imagen {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: $color-texto-secundario;
+  font: inherit;
+  font-size: 0.8125rem;
+  text-decoration: underline;
+  cursor: pointer;
+
+  &:hover {
+    color: $color-texto;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-acento;
+    outline-offset: 2px;
+  }
+
+  &.eliminar {
+    color: $color-texto-error;
+  }
+}
+
+// Imagen elegida antes de subirla
+.imagen-nueva {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  border: 2px dashed $color-borde;
+  border-radius: 16px;
+
+  img {
+    width: 100%;
+    max-height: 240px;
+    border-radius: 12px;
+    object-fit: contain;
+  }
+}
+
+.botones-imagen {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+// Al crear, en lugar de la zona de subida
+.aviso-imagenes {
+  margin: 0;
+  padding: 16px 20px;
+  border: 2px dashed $color-borde;
+  border-radius: 16px;
+  color: $color-texto-secundario;
+  text-align: center;
+}
+
+// Categoría fija (láminas): se ve como dato, no como campo editable.
+.etiqueta-campo {
+  font-weight: 600;
+}
+
+.valor-fijo {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background-color: rgba($lila, 0.05);
+  color: $color-texto-secundario;
+}
+
+// Opción «Elige una temática» (sin elegir).
+select:has(option[value='']:checked) {
+  color: $color-texto-secundario;
+}

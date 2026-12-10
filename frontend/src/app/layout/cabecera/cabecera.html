@@ -1,0 +1,19 @@
+<header class="cabecera">
+  <div class="barra">
+    <a class="logo" routerLink="/catalogo" (click)="abierto.set(false)">Dentro del taller</a>
+
+    <!-- En escritorio el menú se muestra en línea, dentro de la barra. -->
+    <app-menu-lateral [abierto]="abierto()" (cerrar)="abierto.set(false)" />
+
+    <!-- Solo en móvil. aria-expanded indica si el menú está abierto; aria-controls, qué parte controla. -->
+    <app-boton-icono
+      class="boton-menu"
+      icono="menu"
+      [etiqueta]="abierto() ? 'Cerrar el menú' : 'Abrir el menú'"
+      variante="contorno"
+      [expandido]="abierto()"
+      controla="menu-principal"
+      (click)="abierto.set(!abierto())"
+    />
+  </div>
+</header>

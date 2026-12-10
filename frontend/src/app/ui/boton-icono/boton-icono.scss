@@ -1,0 +1,51 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+:host {
+  display: inline-flex;
+}
+
+.boton-icono {
+  // Variante relleno (por defecto): círculo amarillo con el icono morado.
+  @include circulo-destacado;
+
+  padding: 0;
+  border: 1.88px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  // Foco visible para la navegación con teclado. La separación (offset)
+  // hace que se vea también alrededor del círculo amarillo.
+  &:focus-visible {
+    outline: 3px solid $color-acento;
+    outline-offset: 3px;
+  }
+
+  // Tonos de la variante relleno.
+  &.exito {
+    background-color: $color-exito;
+  }
+
+  &.error {
+    background-color: $color-error;
+  }
+}
+
+// Variante contorno: sin fondo, el borde y el icono toman el color del tono.
+.boton-icono.contorno {
+  background-color: transparent;
+  color: $color-texto;
+
+  &.exito {
+    color: $color-exito;
+  }
+
+  &.error {
+    color: $color-error;
+  }
+}
+

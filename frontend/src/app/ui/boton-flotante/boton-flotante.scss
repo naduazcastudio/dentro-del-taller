@@ -1,0 +1,11 @@
+// Fijo abajo a la derecha. En móviles con «muesca» respeta la zona segura.
+:host {
+  position: fixed;
+  right: max(24px, env(safe-area-inset-right));
+  bottom: max(24px, env(safe-area-inset-bottom));
+  z-index: 10;
+  display: inline-flex;
+  border-radius: 50%;
+  // La sombra lo separa del contenido que pasa por debajo al hacer scroll.
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}

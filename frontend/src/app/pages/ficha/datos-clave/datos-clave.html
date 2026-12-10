@@ -1,0 +1,9 @@
+<!-- Lista de definiciones: el lector de pantalla asocia cada etiqueta con su valor. -->
+<dl class="datos">
+  @for (dato of datos(); track dato.etiqueta) {
+    <div class="dato">
+      <dt>{{ dato.etiqueta }}</dt>
+      <dd>{{ dato.valor }}</dd>
+    </div>
+  }
+</dl>

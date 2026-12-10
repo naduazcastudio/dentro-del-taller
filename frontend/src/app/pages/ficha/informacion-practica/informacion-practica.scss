@@ -1,0 +1,27 @@
+@use '../../../../styles/variables' as *;
+
+h2 {
+  margin: 0 0 12px;
+  color: $color-texto-destacado;
+  font-size: 1.375rem;
+}
+
+dl {
+  margin: 0;
+}
+
+.fila {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0px;
+}
+
+dt {
+  color: $color-texto;
+}
+
+dd {
+  margin: 0;
+  text-align: right;
+}

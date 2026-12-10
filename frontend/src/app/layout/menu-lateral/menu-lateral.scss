@@ -1,0 +1,73 @@
+@use '../../../styles/variables' as *;
+
+// Móvil: panel desplegable bajo la cabecera, oculto hasta que se pulsa el botón de menú.
+.menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  border-bottom: 1px solid rgba($lila, 0.25);
+  background-color: $color-fondo;
+
+  &.abierto {
+    display: block;
+  }
+
+  ul {
+    margin: 0;
+    padding: 8px 24px 16px;
+    list-style: none;
+  }
+}
+
+a,
+.salir {
+  display: block;
+  padding: 12px 0;
+  border: 0;
+  background: none;
+  color: $color-texto;
+  font: inherit;
+  font-size: 1.125rem;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    color: $color-acento;
+  }
+
+  &:focus-visible {
+    outline: 3px solid $color-acento;
+    outline-offset: 2px;
+  }
+}
+
+// Página actual: además del color, un subrayado.
+.activo {
+  color: $color-acento;
+}
+
+// Tableta y escritorio: las opciones se muestran siempre, una al lado de la otra.
+@media (min-width: 768px) {
+  .menu {
+    display: block;
+    position: static;
+    border: 0;
+    background: none;
+
+    ul {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding: 0;
+    }
+  }
+
+  a,
+  .salir {
+    padding: 8px 0;
+    font-size: 1rem;
+  }
+}

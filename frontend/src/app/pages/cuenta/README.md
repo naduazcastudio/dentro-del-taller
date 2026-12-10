@@ -1,4 +1,4 @@
-# paginas/cuenta/
+# pages/cuenta/
 
 Área personal del cliente. Requiere sesión (`authGuard`). Se carga con *lazy loading*.
 

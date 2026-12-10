@@ -30,6 +30,9 @@
               }
             ],
             "styles": [
+              "node_modules/@fontsource-variable/fraunces/index.css",
+              "node_modules/@fontsource-variable/fraunces/wght-italic.css",
+              "node_modules/@fontsource-variable/inter-tight/index.css",
               "src/styles.scss"
             ]
           },
@@ -52,7 +55,13 @@
             "development": {
               "optimization": false,
               "extractLicenses": false,
-              "sourceMap": true
+              "sourceMap": true,
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.development.ts"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"

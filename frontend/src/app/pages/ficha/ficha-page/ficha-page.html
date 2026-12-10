@@ -1,0 +1,85 @@
+<article class="ficha">
+  <app-boton-icono class="volver" icono="flecha-volver" etiqueta="Volver al catálogo" (click)="volver()" />
+
+  @switch (estado()) {
+    @case ('cargando') {
+      <p class="aviso">Cargando…</p>
+    }
+
+    @case ('no-encontrado') {
+      <div class="aviso">
+        <h1>No hemos encontrado este producto</h1>
+        <p>Puede que ya no esté disponible o que la dirección no sea correcta.</p>
+        <a appBoton routerLink="/catalogo">Ver el catálogo</a>
+      </div>
+    }
+
+    @case ('error') {
+      <div class="aviso" role="alert">
+        <p>No se ha podido cargar el producto. Comprueba tu conexión e inténtalo de nuevo.</p>
+        <button type="button" appBoton variante="secundaria" (click)="reintentar()">Reintentar</button>
+      </div>
+    }
+
+    @case ('listo') {
+      @if (producto(); as p) {
+        <app-galeria-imagenes [imagenes]="p.imagenes" />
+
+        <div class="contenido">
+          <app-cabecera-ficha
+            [tipo]="tipo()"
+            [titulo]="p.titulo"
+            [precio]="p.precio"
+            [desde]="p.tipo === 'servicio'"
+          />
+
+          <p class="descripcion">{{ p.descripcion }}</p>
+
+          <app-datos-clave [datos]="datos()" />
+
+          @if (presencial(); as taller) {
+            @if (taller.queAprenderas) {
+              <section aria-labelledby="titulo-aprenderas">
+                <h2 id="titulo-aprenderas">Qué aprenderás</h2>
+                <p>{{ taller.queAprenderas }}</p>
+              </section>
+            }
+
+            <section aria-labelledby="titulo-sesiones">
+              <h2 id="titulo-sesiones">Próximas sesiones</h2>
+              @if (taller.sesiones.length) {
+                <ul class="sesiones">
+                  @for (sesion of taller.sesiones; track sesion.id) {
+                    <li class="sesion" [class.completa]="sesion.plazasLibres === 0">
+                      <span class="fecha">{{ sesion.fecha | date: "EEEE d 'de' MMMM, HH:mm" }}</span>
+                      <span class="plazas">{{ textoPlazas(sesion) }}</span>
+                    </li>
+                  }
+                </ul>
+              } @else {
+                <p>De momento no hay fechas programadas.</p>
+              }
+            </section>
+
+            <app-informacion-practica [taller]="taller" />
+          }
+
+          @if (servicio(); as s) {
+            <section aria-labelledby="titulo-incluye">
+              <h2 id="titulo-incluye">Qué incluye</h2>
+              <p>{{ s.incluye }}</p>
+              <p class="nota">* El precio final depende del alcance. Lo concretamos juntos.</p>
+            </section>
+          }
+
+          @if (accion(); as a) {
+            <!-- La acción se conectará con el carrito y las reservas en el siguiente paso. -->
+            <button type="button" appBoton completo class="accion" [disabled]="!a.disponible">
+              {{ a.texto }}
+            </button>
+          }
+        </div>
+      }
+    }
+  }
+</article>

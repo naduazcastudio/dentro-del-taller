@@ -1,0 +1,28 @@
+// Color tokens
+
+$amarillo:#E9B83B;
+$morado:#2A1A4A;
+$lila:#B794FF;
+$rosa:#FFB4A8;
+$verde:#8FD9A8;
+$blanco:#F4EEFF;
+
+//variables de color
+$color-fondo:$morado;
+$color-acento:$amarillo;
+$color-borde:$lila;
+$color-superficie: rgba($lila, 0.08);
+$color-exito:$verde;
+$color-error:$rosa;
+$color-texto:$blanco; //texto principal
+$color-texto-secundario:$lila; //subtitulos, secciones
+$color-texto-destacado:$amarillo; //precios
+$color-texto-error:$rosa; //errores
+$color-texto-exito:$verde; //exito
+$color-sobre-acento:$morado; //sobre acento
+
+//variables de texto
+$peso-texto:400;
+$peso-titulo:400;
+$fuente-titulo:'Fraunces Variable', Georgia, serif;
+$fuente-texto:'Inter Tight Variable', system-ui, sans-serif;
